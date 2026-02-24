@@ -178,3 +178,145 @@ Bijnor | 2000-01-12 | scrypt:32768:8:1$OGPWcA3wJn3yxOzX$65320031550adc331a47bfe1
 15 rows in set (0.003 sec)
 
 MariaDB [login_db]>
+
+
+
+
+ubuntu@ip-172-31-40-200:~$ sudo -i
+root@ip-172-31-40-200:~# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 33
+Server version: 10.6.23-MariaDB-0ubuntu0.22.04.1 Ubuntu 22.04
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]>
+MariaDB [(none)]>
+MariaDB [(none)]>
+MariaDB [(none)]> CREATE DATABASE IF NOT EXISTS login_db;
+Query OK, 0 rows affected, 1 warning (0.000 sec)
+
+MariaDB [(none)]> USE login_db;
+ id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    phone BIGINT NOT NULL,
+    address VARCHAR(255),
+    dob DATE,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(50) DEFAULT 'engineer'
+);Database changed
+MariaDB [login_db]>
+MariaDB [login_db]> CREATE TABLE user (
+    ->     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(100) NOT NULL,
+    ->     email VARCHAR(150) NOT NULL UNIQUE,
+    ->     phone BIGINT NOT NULL,
+    ->     address VARCHAR(255),
+    ->     dob DATE,
+    ->     password VARCHAR(255) NOT NULL,
+    ->     role VARCHAR(50) DEFAULT 'engineer'
+    -> );
+Query OK, 0 rows affected (0.352 sec)
+
+MariaDB [login_db]>
+MariaDB [login_db]>
+MariaDB [login_db]>
+MariaDB [login_db]>
+MariaDB [login_db]>
+MariaDB [login_db]>
+MariaDB [login_db]>
+MariaDB [login_db]>
+MariaDB [login_db]> show  tables;
++--------------------+
+| Tables_in_login_db |
++--------------------+
+| user               |
++--------------------+
+1 row in set (0.000 sec)
+
+MariaDB [login_db]> exit
+Bye
+root@ip-172-31-40-200:~# sudo mariadb -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 38
+Server version: 10.6.23-MariaDB-0ubuntu0.22.04.1 Ubuntu 22.04
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> -- Grant access to your docker container network
+MariaDB [(none)]> CREATE USER 'flaskuser'@'%' IDENTIFIED BY 'flaskpass';
+T ALL PRIVILEGES ON flaskdb.* TO 'flaskuser'@'%';
+FLUSH PRIVILEGES;Query OK, 0 rows affected (0.094 sec)
+
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON flaskdb.* TO 'flaskuser'@'%';
+Query OK, 0 rows affected (0.001 sec)
+
+MariaDB [(none)]> FLUSH PRIVILEGES;
+Query OK, 0 rows affected (0.000 sec)
+
+MariaDB [(none)]>
+MariaDB [(none)]>
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON login_db.* TO 'flaskuser'@'%';
+H PRIVILEGES;Query OK, 0 rows affected (0.001 sec)
+
+MariaDB [(none)]> FLUSH PRIVILEGES;
+Query OK, 0 rows affected (0.000 sec)
+
+MariaDB [(none)]> mysql -u flaskuser -p -h 13.60.171.76 login_db
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'mysql -u flaskuser -p -h 13.60.171.76 login_db' at line 1
+MariaDB [(none)]> exit
+Bye
+root@ip-172-31-40-200:~# mysql -u flaskuser -p -h 13.60.171.76 login_db
+Enter password:
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 42
+Server version: 10.6.23-MariaDB-0ubuntu0.22.04.1 Ubuntu 22.04
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [login_db]> -- Show all tables in the database
+MariaDB [login_db]> SHOW TABLES;
++--------------------+
+| Tables_in_login_db |
++--------------------+
+| user               |
++--------------------+
+1 row in set (0.000 sec)
+
+MariaDB [login_db]>
+MariaDB [login_db]> -- Create the `user` table
+MariaDB [login_db]> CREATE TABLE user (
+    ->     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(100) NOT NULL,
+    ->     email VARCHAR(150) NOT NULL UNIQUE,
+    ->     phone BIGINT NOT NULL,
+    ->     address VARCHAR(255),
+    ->     dob DATE,
+    ->     password VARCHAR(255) NOT NULL,
+    ->     role VARCHAR(50) DEFAULT 'engineer'
+ INTO user     -> );
+(name, ERROR 1050 (42S01): Table 'user' already exists
+MariaDB [login_db]>
+MariaDB [login_db]> -- Insert sample data
+MariaDB [login_db]> INSERT INTO user (name, email, phone, address, dob, password, role)
+    -> VALUES ('chaju', 'chaju76@gmail.com', 7505877837, 'Meerut', '1999-05-26', 'yourhashedpassword', 'engineer');
+Query OK, 1 row affected (0.096 sec)
+
+MariaDB [login_db]>
+MariaDB [login_db]>
+MariaDB [login_db]> Connection to 13.60.171.76 closed by remote host.
+Connection to 13.60.171.76 closed.
+PS C:\Users\Gaurav\Downloads>
