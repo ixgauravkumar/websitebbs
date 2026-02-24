@@ -1,0 +1,180 @@
+
+docker run -itd -d \
+  --name flask-app22 \
+  --add-host=host.docker.internal:host-gateway \
+  -e DB_USER=flaskuser \
+  -e DB_PASSWORD=flaskpass \
+  -e DB_HOST=host.docker.internal \
+  -e DB_PORT=3306 \
+  -e DB_NAME=login_db \
+  -e MAIL_USERNAME=gauravxkumar3@gmail.com \
+  -e MAIL_PASSWORD=tooken \
+  -e ADMIN_EMAIL=gauravxkumar3@gmail.com \
+  -e FLASK_SECRET_KEY=tooken \
+  -p 8085:5000 \
+fa1b400711e4
+
+
+
+
+  24/02/2026   15:17.27   /home/mobaxterm  ssh  root@192.168.56.182
+root@192.168.56.182's password:
+X11 forwarding request failed on channel 0
+Activate the web console with: systemctl enable --now cockpit.socket
+
+Last login: Tue Feb 24 11:29:58 2026 from 192.168.56.1
+[root@localhost ~]# clear
+[root@localhost ~]# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 10
+Server version: 10.3.39-MariaDB MariaDB Server
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> show  databases;
++--------------------+
+| Database           |
++--------------------+
+| bbs_db             |
+| clickdb            |
+| information_schema |
+| login_db           |
+| mysql              |
+| performance_schema |
+| testdb             |
+| tomcatdb           |
+| userdb             |
++--------------------+
+9 rows in set (0.046 sec)
+
+MariaDB [(none)]> use login_db;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+MariaDB [login_db]> show tables;
++--------------------+
+| Tables_in_login_db |
++--------------------+
+| accounts           |
+| bbs                |
+| user               |
++--------------------+
+3 rows in set (0.001 sec)
+
+MariaDB [login_db]> SELECT * FROM accounts
+    -> ;
+Empty set (0.004 sec)
+
+MariaDB [login_db]> SELECT * FROM bbs;
+Empty set (0.000 sec)
+
+MariaDB [login_db]> SELECT * FROM user;
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+| id | name      | email               | phone       | address               | dob        | password                                                                                                                                                           | role     |
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+|  1 | chaju     | chaju76@gmail.com   | 7505877837  | Meerut                | 1999-05-26 | scrypt:32768:8:1$84PXZCOCP0yOWIib$e6511cea5aafe117723e081a15c25f824c499e97ce5b07085157f9f5ada51f8bb2fd11028347ee16e28c7a09c06abb1b2615b13d6b1c96af89e98509815f6051 | engineer |
+|  2 | kumar     | gk797063@gmail.com  | 8958991324  | Uttar Pradesh
+Bijnor | 2000-05-04 | scrypt:32768:8:1$AvWsMvdNW3n6FQkx$1e72c69d50dc96505263d742aecdb09909943760e5fd11e28b0f6f449ab8e0e3d3ebe72fc30d2069fb43982edbe3ee4b13cd0728eabed7671793b5293348b90c | engineer |
+|  3 | apple     | apple@apple.com     | 7894561234  | Noida                 | 2005-05-02 | scrypt:32768:8:1$4yMA14F4kfRmApmN$6dc91322fb0efcdf7ce6249d310fb498cd7eea48c3e4591a5f21007ad06e387638a57d8ca865eb7aa06c93f9312da96ffa62b5a7aeef54d9d3dce07854d64c98 | engineer |
+|  4 | Suraj     | suraj@abc.com       | 7896547825  | noida                 | 2002-06-02 | scrypt:32768:8:1$cONMeFc7iv3DHqml$235350e4dcc8d03b54f61c9f4ae958adfbac5074967b2d441fbac487916ccb6d3312d93a1f1b7ce8cb1746a14987b410b0ce8151dec7bf5851471404e522279e | engineer |
+|  5 | bbg       | bbg@bbg.com         | 7893698545  | Delhi                 | 2005-08-07 | scrypt:32768:8:1$I17iBQkaSv4nzg7z$f12a93d187e891f62af8b871c3033a52b04c9f83b8bb6f7b64d1b7b29080e7f1b6c977feab8fb62063fb924f4a26057674b9e2eded0933c47cf4592f77632e71 | engineer |
+|  6 | pineapple | gk797067@gmail.com  | 07505877837 | Uttar Pradesh         | NULL       | scrypt:32768:8:1$pE7YMmXG4zP7tAXj$3710fd7a43773eaa5793e75029e4d54a86f826d29b0a57ef3c82fe1fe60cc6b703adff7aabe8e16a1b31f406cd7684d91abc630b572e3d913f79fdf5ff4acf99 | NULL     |
+|  7 | pqr       | pqr@gmail.com       | 7505879868  | rawali                | 2006-02-03 | scrypt:32768:8:1$zYxDCAxlmv8h88Ox$d8d62de1f791e006f7d1a901d3055c1f7fe57b0738cbbc4d7b3fcdecc4f21bf294af9d31ba6c9fd1b6144f1d2b19f2b479bfc9ee79bed9550c17e968da7b0b70 | engineer |
+|  8 | Deepak    | deepak@civlraje.xyz | 07505877837 | Uttar Pradesh
+Bijnor | 1998-06-09 | scrypt:32768:8:1$D5nnYd1ez5OAy5xw$784b5754c97ad5e053918860b0295bfc362784d79bc9a67bc8d56c335c56b02bf121e61124fc4fb7723e59d284725021e63ea109c53e2a065a4c47b867986a02 | engineer |
+|  9 | raje      | raje@civilraje.xyz  | 9568601807  | rawali                | 1985-01-01 | scrypt:32768:8:1$SEtrjZ85XTcV3Gpa$be9f0084be2c5acb5caec68a594f24f9ce37edf98b048ad9be9fd708d420d12fc614141c78594e695fc34aaef5f1c28b9db9d0487896e460c403ea485809a36e | engineer |
+| 10 | Arun      | arun@gmail.com      | 07505877837 | Uttar Pradesh
+Bijnor | 2000-02-02 | scrypt:32768:8:1$8jvrWIwJKWjnX4Xx$aea3a767f425880805d208393bbf8d59f6858e03b838bcb3ea2b3bc2b5718d7a4eec899c52ea43e33f4bb83d2517affaeb88d6d7f731f650fea25cc7f70fcdd6 | engineer |
+| 11 | dog       | dog@gamil.com       | 07505877837 | Uttar Pradesh
+Bijnor | 2000-02-01 | scrypt:32768:8:1$KdU8PnzopW45rrns$5f03eb4b596a3b0c6b6fad7a9318b208b3a569d9005453d3b4e269af7749d4269849b0f5e7da866fdae02efdbcb47ef4a740de78a4090bc97d410069772e6bff | engineer |
+| 12 | ball      | ball@gmail.com      | room        | Uttar Pradesh
+Bijnor | 2000-01-12 | scrypt:32768:8:1$OGPWcA3wJn3yxOzX$65320031550adc331a47bfe1da9aab1b27f0f33aebdff27bdd03d871023319a3cf993468654e8ab5f63b97b9a3e069f27ae09eda0fd5dae255e3dee2aa4a346d | engineer |
+| 13 | dog       | dog@gmail.com       | 07505877837 | noida                 | NULL       | scrypt:32768:8:1$vOzsGpUahojJkJmY$04bcb0b0604c49542d348e3257778f232bd7c9eae6b658215ad641f9935153affc55ac09f58bb331746c5c1e5ce5da93f4feb808a324adcc73ac80a67bd349cd | NULL     |
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+13 rows in set (0.005 sec)
+
+MariaDB [login_db]> SELECT * FROM user;
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+| id | name      | email               | phone       | address               | dob        | password                                                                                                                                                           | role     |
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+|  1 | chaju     | chaju76@gmail.com   | 7505877837  | Meerut                | 1999-05-26 | scrypt:32768:8:1$84PXZCOCP0yOWIib$e6511cea5aafe117723e081a15c25f824c499e97ce5b07085157f9f5ada51f8bb2fd11028347ee16e28c7a09c06abb1b2615b13d6b1c96af89e98509815f6051 | engineer |
+|  2 | kumar     | gk797063@gmail.com  | 8958991324  | Uttar Pradesh
+Bijnor | 2000-05-04 | scrypt:32768:8:1$AvWsMvdNW3n6FQkx$1e72c69d50dc96505263d742aecdb09909943760e5fd11e28b0f6f449ab8e0e3d3ebe72fc30d2069fb43982edbe3ee4b13cd0728eabed7671793b5293348b90c | engineer |
+|  3 | apple     | apple@apple.com     | 7894561234  | Noida                 | 2005-05-02 | scrypt:32768:8:1$4yMA14F4kfRmApmN$6dc91322fb0efcdf7ce6249d310fb498cd7eea48c3e4591a5f21007ad06e387638a57d8ca865eb7aa06c93f9312da96ffa62b5a7aeef54d9d3dce07854d64c98 | engineer |
+|  4 | Suraj     | suraj@abc.com       | 7896547825  | noida                 | 2002-06-02 | scrypt:32768:8:1$cONMeFc7iv3DHqml$235350e4dcc8d03b54f61c9f4ae958adfbac5074967b2d441fbac487916ccb6d3312d93a1f1b7ce8cb1746a14987b410b0ce8151dec7bf5851471404e522279e | engineer |
+|  5 | bbg       | bbg@bbg.com         | 7893698545  | Delhi                 | 2005-08-07 | scrypt:32768:8:1$I17iBQkaSv4nzg7z$f12a93d187e891f62af8b871c3033a52b04c9f83b8bb6f7b64d1b7b29080e7f1b6c977feab8fb62063fb924f4a26057674b9e2eded0933c47cf4592f77632e71 | engineer |
+|  6 | pineapple | gk797067@gmail.com  | 07505877837 | Uttar Pradesh         | NULL       | scrypt:32768:8:1$pE7YMmXG4zP7tAXj$3710fd7a43773eaa5793e75029e4d54a86f826d29b0a57ef3c82fe1fe60cc6b703adff7aabe8e16a1b31f406cd7684d91abc630b572e3d913f79fdf5ff4acf99 | NULL     |
+|  7 | pqr       | pqr@gmail.com       | 7505879868  | rawali                | 2006-02-03 | scrypt:32768:8:1$zYxDCAxlmv8h88Ox$d8d62de1f791e006f7d1a901d3055c1f7fe57b0738cbbc4d7b3fcdecc4f21bf294af9d31ba6c9fd1b6144f1d2b19f2b479bfc9ee79bed9550c17e968da7b0b70 | engineer |
+|  8 | Deepak    | deepak@civlraje.xyz | 07505877837 | Uttar Pradesh
+Bijnor | 1998-06-09 | scrypt:32768:8:1$D5nnYd1ez5OAy5xw$784b5754c97ad5e053918860b0295bfc362784d79bc9a67bc8d56c335c56b02bf121e61124fc4fb7723e59d284725021e63ea109c53e2a065a4c47b867986a02 | engineer |
+|  9 | raje      | raje@civilraje.xyz  | 9568601807  | rawali                | 1985-01-01 | scrypt:32768:8:1$SEtrjZ85XTcV3Gpa$be9f0084be2c5acb5caec68a594f24f9ce37edf98b048ad9be9fd708d420d12fc614141c78594e695fc34aaef5f1c28b9db9d0487896e460c403ea485809a36e | engineer |
+| 10 | Arun      | arun@gmail.com      | 07505877837 | Uttar Pradesh
+Bijnor | 2000-02-02 | scrypt:32768:8:1$8jvrWIwJKWjnX4Xx$aea3a767f425880805d208393bbf8d59f6858e03b838bcb3ea2b3bc2b5718d7a4eec899c52ea43e33f4bb83d2517affaeb88d6d7f731f650fea25cc7f70fcdd6 | engineer |
+| 11 | dog       | dog@gamil.com       | 07505877837 | Uttar Pradesh
+Bijnor | 2000-02-01 | scrypt:32768:8:1$KdU8PnzopW45rrns$5f03eb4b596a3b0c6b6fad7a9318b208b3a569d9005453d3b4e269af7749d4269849b0f5e7da866fdae02efdbcb47ef4a740de78a4090bc97d410069772e6bff | engineer |
+| 12 | ball      | ball@gmail.com      | room        | Uttar Pradesh
+Bijnor | 2000-01-12 | scrypt:32768:8:1$OGPWcA3wJn3yxOzX$65320031550adc331a47bfe1da9aab1b27f0f33aebdff27bdd03d871023319a3cf993468654e8ab5f63b97b9a3e069f27ae09eda0fd5dae255e3dee2aa4a346d | engineer |
+| 13 | dog       | dog@gmail.com       | 07505877837 | noida                 | NULL       | scrypt:32768:8:1$vOzsGpUahojJkJmY$04bcb0b0604c49542d348e3257778f232bd7c9eae6b658215ad641f9935153affc55ac09f58bb331746c5c1e5ce5da93f4feb808a324adcc73ac80a67bd349cd | NULL     |
+| 14 | vinay     | vinay@ixcheck.com   | NULL        | NULL                  | NULL       | scrypt:32768:8:1$5inSrur3sOliJ0iJ$6d66863aa61315555f22de208b09a305e1555f45106c1a10e4a98e0b22655a60f0c193edd001b4918bd86d5e0f641c5419e5b755b73470c31d537f5210f95e8d | NULL     |
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+14 rows in set (0.001 sec)
+
+MariaDB [login_db]> SELECT * FROM user;
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+| id | name      | email               | phone       | address               | dob        | password                                                                                                                                                           | role     |
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+|  1 | chaju     | chaju76@gmail.com   | 7505877837  | Meerut                | 1999-05-26 | scrypt:32768:8:1$84PXZCOCP0yOWIib$e6511cea5aafe117723e081a15c25f824c499e97ce5b07085157f9f5ada51f8bb2fd11028347ee16e28c7a09c06abb1b2615b13d6b1c96af89e98509815f6051 | engineer |
+|  2 | kumar     | gk797063@gmail.com  | 8958991324  | Uttar Pradesh
+Bijnor | 2000-05-04 | scrypt:32768:8:1$AvWsMvdNW3n6FQkx$1e72c69d50dc96505263d742aecdb09909943760e5fd11e28b0f6f449ab8e0e3d3ebe72fc30d2069fb43982edbe3ee4b13cd0728eabed7671793b5293348b90c | engineer |
+|  3 | apple     | apple@apple.com     | 7894561234  | Noida                 | 2005-05-02 | scrypt:32768:8:1$4yMA14F4kfRmApmN$6dc91322fb0efcdf7ce6249d310fb498cd7eea48c3e4591a5f21007ad06e387638a57d8ca865eb7aa06c93f9312da96ffa62b5a7aeef54d9d3dce07854d64c98 | engineer |
+|  4 | Suraj     | suraj@abc.com       | 7896547825  | noida                 | 2002-06-02 | scrypt:32768:8:1$cONMeFc7iv3DHqml$235350e4dcc8d03b54f61c9f4ae958adfbac5074967b2d441fbac487916ccb6d3312d93a1f1b7ce8cb1746a14987b410b0ce8151dec7bf5851471404e522279e | engineer |
+|  5 | bbg       | bbg@bbg.com         | 7893698545  | Delhi                 | 2005-08-07 | scrypt:32768:8:1$I17iBQkaSv4nzg7z$f12a93d187e891f62af8b871c3033a52b04c9f83b8bb6f7b64d1b7b29080e7f1b6c977feab8fb62063fb924f4a26057674b9e2eded0933c47cf4592f77632e71 | engineer |
+|  6 | pineapple | gk797067@gmail.com  | 07505877837 | Uttar Pradesh         | NULL       | scrypt:32768:8:1$pE7YMmXG4zP7tAXj$3710fd7a43773eaa5793e75029e4d54a86f826d29b0a57ef3c82fe1fe60cc6b703adff7aabe8e16a1b31f406cd7684d91abc630b572e3d913f79fdf5ff4acf99 | NULL     |
+|  7 | pqr       | pqr@gmail.com       | 7505879868  | rawali                | 2006-02-03 | scrypt:32768:8:1$zYxDCAxlmv8h88Ox$d8d62de1f791e006f7d1a901d3055c1f7fe57b0738cbbc4d7b3fcdecc4f21bf294af9d31ba6c9fd1b6144f1d2b19f2b479bfc9ee79bed9550c17e968da7b0b70 | engineer |
+|  8 | Deepak    | deepak@civlraje.xyz | 07505877837 | Uttar Pradesh
+Bijnor | 1998-06-09 | scrypt:32768:8:1$D5nnYd1ez5OAy5xw$784b5754c97ad5e053918860b0295bfc362784d79bc9a67bc8d56c335c56b02bf121e61124fc4fb7723e59d284725021e63ea109c53e2a065a4c47b867986a02 | engineer |
+|  9 | raje      | raje@civilraje.xyz  | 9568601807  | rawali                | 1985-01-01 | scrypt:32768:8:1$SEtrjZ85XTcV3Gpa$be9f0084be2c5acb5caec68a594f24f9ce37edf98b048ad9be9fd708d420d12fc614141c78594e695fc34aaef5f1c28b9db9d0487896e460c403ea485809a36e | engineer |
+| 10 | Arun      | arun@gmail.com      | 07505877837 | Uttar Pradesh
+Bijnor | 2000-02-02 | scrypt:32768:8:1$8jvrWIwJKWjnX4Xx$aea3a767f425880805d208393bbf8d59f6858e03b838bcb3ea2b3bc2b5718d7a4eec899c52ea43e33f4bb83d2517affaeb88d6d7f731f650fea25cc7f70fcdd6 | engineer |
+| 11 | dog       | dog@gamil.com       | 07505877837 | Uttar Pradesh
+Bijnor | 2000-02-01 | scrypt:32768:8:1$KdU8PnzopW45rrns$5f03eb4b596a3b0c6b6fad7a9318b208b3a569d9005453d3b4e269af7749d4269849b0f5e7da866fdae02efdbcb47ef4a740de78a4090bc97d410069772e6bff | engineer |
+| 12 | ball      | ball@gmail.com      | room        | Uttar Pradesh
+Bijnor | 2000-01-12 | scrypt:32768:8:1$OGPWcA3wJn3yxOzX$65320031550adc331a47bfe1da9aab1b27f0f33aebdff27bdd03d871023319a3cf993468654e8ab5f63b97b9a3e069f27ae09eda0fd5dae255e3dee2aa4a346d | engineer |
+| 13 | dog       | dog@gmail.com       | 07505877837 | noida                 | NULL       | scrypt:32768:8:1$vOzsGpUahojJkJmY$04bcb0b0604c49542d348e3257778f232bd7c9eae6b658215ad641f9935153affc55ac09f58bb331746c5c1e5ce5da93f4feb808a324adcc73ac80a67bd349cd | NULL     |
+| 14 | vinay     | vinay@ixcheck.com   | NULL        | NULL                  | NULL       | scrypt:32768:8:1$5inSrur3sOliJ0iJ$6d66863aa61315555f22de208b09a305e1555f45106c1a10e4a98e0b22655a60f0c193edd001b4918bd86d5e0f641c5419e5b755b73470c31d537f5210f95e8d | NULL     |
+| 15 | amit      | amit@ixcheck.com    | NULL        | NULL                  | NULL       | scrypt:32768:8:1$uRpCki0KHaSYRZ7C$0d3f3ec359f06c98060a2646b8ae067161e0eaf120c3df831064ddd98308974695e2072107f4b15a704aafa9260cf5ef2a260e4933aad660d14433e96f0c7bc5 | NULL     |
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+15 rows in set (0.007 sec)
+
+MariaDB [login_db]> SELECT * FROM user;
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+| id | name      | email               | phone       | address               | dob        | password                                                                                                                                                           | role     |
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+|  1 | chaju     | chaju76@gmail.com   | 7505877837  | Meerut                | 1999-05-26 | scrypt:32768:8:1$84PXZCOCP0yOWIib$e6511cea5aafe117723e081a15c25f824c499e97ce5b07085157f9f5ada51f8bb2fd11028347ee16e28c7a09c06abb1b2615b13d6b1c96af89e98509815f6051 | engineer |
+|  2 | kumar     | gk797063@gmail.com  | 8958991324  | Uttar Pradesh
+Bijnor | 2000-05-04 | scrypt:32768:8:1$AvWsMvdNW3n6FQkx$1e72c69d50dc96505263d742aecdb09909943760e5fd11e28b0f6f449ab8e0e3d3ebe72fc30d2069fb43982edbe3ee4b13cd0728eabed7671793b5293348b90c | engineer |
+|  3 | apple     | apple@apple.com     | 7894561234  | Noida                 | 2005-05-02 | scrypt:32768:8:1$4yMA14F4kfRmApmN$6dc91322fb0efcdf7ce6249d310fb498cd7eea48c3e4591a5f21007ad06e387638a57d8ca865eb7aa06c93f9312da96ffa62b5a7aeef54d9d3dce07854d64c98 | engineer |
+|  4 | Suraj     | suraj@abc.com       | 7896547825  | noida                 | 2002-06-02 | scrypt:32768:8:1$cONMeFc7iv3DHqml$235350e4dcc8d03b54f61c9f4ae958adfbac5074967b2d441fbac487916ccb6d3312d93a1f1b7ce8cb1746a14987b410b0ce8151dec7bf5851471404e522279e | engineer |
+|  5 | bbg       | bbg@bbg.com         | 7893698545  | Delhi                 | 2005-08-07 | scrypt:32768:8:1$I17iBQkaSv4nzg7z$f12a93d187e891f62af8b871c3033a52b04c9f83b8bb6f7b64d1b7b29080e7f1b6c977feab8fb62063fb924f4a26057674b9e2eded0933c47cf4592f77632e71 | engineer |
+|  6 | pineapple | gk797067@gmail.com  | 07505877837 | Uttar Pradesh         | NULL       | scrypt:32768:8:1$pE7YMmXG4zP7tAXj$3710fd7a43773eaa5793e75029e4d54a86f826d29b0a57ef3c82fe1fe60cc6b703adff7aabe8e16a1b31f406cd7684d91abc630b572e3d913f79fdf5ff4acf99 | NULL     |
+|  7 | pqr       | pqr@gmail.com       | 7505879868  | rawali                | 2006-02-03 | scrypt:32768:8:1$zYxDCAxlmv8h88Ox$d8d62de1f791e006f7d1a901d3055c1f7fe57b0738cbbc4d7b3fcdecc4f21bf294af9d31ba6c9fd1b6144f1d2b19f2b479bfc9ee79bed9550c17e968da7b0b70 | engineer |
+|  8 | Deepak    | deepak@civlraje.xyz | 07505877837 | Uttar Pradesh
+Bijnor | 1998-06-09 | scrypt:32768:8:1$D5nnYd1ez5OAy5xw$784b5754c97ad5e053918860b0295bfc362784d79bc9a67bc8d56c335c56b02bf121e61124fc4fb7723e59d284725021e63ea109c53e2a065a4c47b867986a02 | engineer |
+|  9 | raje      | raje@civilraje.xyz  | 9568601807  | rawali                | 1985-01-01 | scrypt:32768:8:1$SEtrjZ85XTcV3Gpa$be9f0084be2c5acb5caec68a594f24f9ce37edf98b048ad9be9fd708d420d12fc614141c78594e695fc34aaef5f1c28b9db9d0487896e460c403ea485809a36e | engineer |
+| 10 | Arun      | arun@gmail.com      | 07505877837 | Uttar Pradesh
+Bijnor | 2000-02-02 | scrypt:32768:8:1$8jvrWIwJKWjnX4Xx$aea3a767f425880805d208393bbf8d59f6858e03b838bcb3ea2b3bc2b5718d7a4eec899c52ea43e33f4bb83d2517affaeb88d6d7f731f650fea25cc7f70fcdd6 | engineer |
+| 11 | dog       | dog@gamil.com       | 07505877837 | Uttar Pradesh
+Bijnor | 2000-02-01 | scrypt:32768:8:1$KdU8PnzopW45rrns$5f03eb4b596a3b0c6b6fad7a9318b208b3a569d9005453d3b4e269af7749d4269849b0f5e7da866fdae02efdbcb47ef4a740de78a4090bc97d410069772e6bff | engineer |
+| 12 | ball      | ball@gmail.com      | room        | Uttar Pradesh
+Bijnor | 2000-01-12 | scrypt:32768:8:1$OGPWcA3wJn3yxOzX$65320031550adc331a47bfe1da9aab1b27f0f33aebdff27bdd03d871023319a3cf993468654e8ab5f63b97b9a3e069f27ae09eda0fd5dae255e3dee2aa4a346d | engineer |
+| 13 | dog       | dog@gmail.com       | 07505877837 | noida                 | NULL       | scrypt:32768:8:1$vOzsGpUahojJkJmY$04bcb0b0604c49542d348e3257778f232bd7c9eae6b658215ad641f9935153affc55ac09f58bb331746c5c1e5ce5da93f4feb808a324adcc73ac80a67bd349cd | NULL     |
+| 14 | vinay     | vinay@ixcheck.com   | NULL        | NULL                  | NULL       | scrypt:32768:8:1$5inSrur3sOliJ0iJ$6d66863aa61315555f22de208b09a305e1555f45106c1a10e4a98e0b22655a60f0c193edd001b4918bd86d5e0f641c5419e5b755b73470c31d537f5210f95e8d | NULL     |
+| 15 | amit      | amit@ixcheck.com    | NULL        | NULL                  | NULL       | scrypt:32768:8:1$uRpCki0KHaSYRZ7C$0d3f3ec359f06c98060a2646b8ae067161e0eaf120c3df831064ddd98308974695e2072107f4b15a704aafa9260cf5ef2a260e4933aad660d14433e96f0c7bc5 | NULL     |
++----+-----------+---------------------+-------------+-----------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+
+15 rows in set (0.003 sec)
+
+MariaDB [login_db]>
