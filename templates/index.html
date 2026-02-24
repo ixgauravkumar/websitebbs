@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<div class="hero-container">
+
+<img src="{{ url_for('static', filename='images/abc.jpeg') }}" class="hero-img">
+
+<div class="hero-text text-center text-white">
+<h1 class="display-3 fw-bold">Rajveer’s Sons</h1>
+<h4>Bar Bending Schedule Management System</h4>
+
+<a href="/login" class="btn btn-warning btn-lg m-2">Login</a>
+<a href="/register" class="btn btn-light btn-lg m-2">Register</a>
+</div>
+
+</div>
+
+
+<!-- ================= STATS ================= -->
+<div class="container text-center mt-5">
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="stats-box">
+<h2 class="text-warning">{{ stats.clients }}+</h2>
+<p class="fw-bold">Happy Clients</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="stats-box">
+<h2 class="text-warning">{{ stats.projects }}+</h2>
+<p class="fw-bold">Completed Projects</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="stats-box">
+<h2 class="text-warning">{{ stats.experience }} Years</h2>
+<p class="fw-bold">Experience</p>
+</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= ENGINEER ================= -->
+<div class="container mt-5">
+<div class="row align-items-center">
+
+<div class="col-md-6">
+<h2 class="fw-bold">Meet Our Site Engineer 👷</h2>
+
+<p>
+Experienced civil engineer specializing in RCC execution,
+steel estimation, and BBS preparation. Ensuring construction
+quality, safety compliance, and accurate project delivery.
+</p>
+
+<ul>
+<li>✔ RCC Structure Specialist</li>
+<li>✔ Steel Quantity Estimation</li>
+<li>✔ Site Quality Management</li>
+<li>✔ Construction Planning</li>
+</ul>
+
+</div>
+
+<div class="col-md-6 text-center">
+<img src="{{ url_for('static', filename='images/engineer.jpeg') }}"
+class="engineer-img shadow">
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= PROJECTS ================= -->
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">Our Projects</h2>
+
+<div class="row">
+
+{% for project in projects %}
+<div class="col-md-4 mb-4">
+
+<div class="card shadow h-100 border-0">
+
+<img src="{{ url_for('static', filename='images/' + project.image) }}"
+class="gallery-img">
+
+<div class="card-body">
+<h5 class="fw-bold">{{ project.title }}</h5>
+<p>{{ project.desc }}</p>
+</div>
+
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+</div>
+
+{% endblock %}
