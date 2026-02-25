@@ -1,21 +1,49 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Contact Us</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% block content %}
 
-<h1>Contact Us</h1>
+<!-- ================= CONTACT HERO ================= -->
+<section class="contact-hero text-center text-white">
+    <div class="container">
+        <h1 class="display-5 fw-bold">Contact Us</h1>
+        <p class="lead">We’d love to hear from you</p>
+    </div>
+</section>
 
-<p><strong>Email:</strong> civilraje.xyz</p>
+<!-- ================= CONTACT SECTION ================= -->
+<section class="py-5 bg-light">
+    <div class="container">
 
-<p><strong>Address:</strong><br>
-Bijnor, Uttar Pradesh<br>
-PIN: 246701<br>
-India
-</p>
+        <div class="row justify-content-center">
 
-<a href="/dashboard">Back to Dashboard</a>
+            <!-- Contact Card -->
+            <div class="col-md-6">
+                <div class="contact-card text-center">
 
-</body>
-</html>
+                    <div class="contact-icon mb-3">
+                        📧
+                    </div>
+
+                    <h4>Email</h4>
+                    <p class="text-muted">civilraje.xyz</p>
+
+                    <hr>
+
+                    <div class="contact-icon mb-3">
+                        📍
+                    </div>
+
+                    <h4>Address</h4>
+                    <p class="text-muted">
+                        Bijnor, Uttar Pradesh <br>
+                        246701
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

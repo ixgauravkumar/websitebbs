@@ -1,129 +1,93 @@
 {% extends "base.html" %}
+{% block title %}Home{% endblock %}
 
 {% block content %}
 
-<!-- HERO -->
+<!-- ================= HERO ================= -->
 <div class="hero-container">
-<img src="{{ url_for('static', filename='images/abc.jpeg') }}" class="hero-img">
 
-<div class="hero-text text-center text-white">
-<h1 class="display-3 fw-bold">Rajveer’s Sons</h1>
-<h4>Bar Bending Schedule Management System</h4>
+    <img src="{{ url_for('static', filename='images/abc.jpeg') }}"
+         class="hero-img"
+         alt="Hero Image">
 
-<a href="/login" class="btn btn-warning btn-lg m-2">Login</a>
-<a href="/register" class="btn btn-light btn-lg m-2">Register</a>
-</div>
-</div>
+    <div class="hero-text text-center text-white">
+        <h1 class="fw-bold">Rajveer’s Sons</h1>
+        <h4>Bar Bending Schedule Management System</h4>
 
-<!-- ENGINEER -->
-<div class="container mt-5 fade-in">
-<div class="row align-items-center">
-
-<div class="col-md-6">
-<h2 class="fw-bold">Meet Our Site Engineer 👷</h2>
-
-<p>
-Experienced civil engineer specialized in RCC construction,
-steel estimation and professional BBS preparation.
-</p>
-
-<ul>
-<li>✔ Steel Quantity Planning</li>
-<li>✔ Structural Analysis</li>
-<li>✔ Site Supervision</li>
-<li>✔ Accurate BBS Reports</li>
-</ul>
-</div>
-
-<div class="col-md-6 text-center">
-<img src="{{ url_for('static', filename='images/engineer.jpeg') }}"
-class="engineer-img">
-</div>
+        <a href="/login" class="btn btn-warning btn-lg m-2">Login</a>
+        <a href="/register" class="btn btn-light btn-lg m-2">Register</a>
+    </div>
 
 </div>
-</div>
 
-<!-- COUNTERS -->
-<div class="container text-center mt-5 fade-in">
-<div class="row">
 
-<div class="col-md-4">
-<h1 class="counter" data-target="120">0</h1>
-<p>Projects Completed</p>
-</div>
+<!-- ================= STATS ================= -->
+<section class="container text-center section-space">
 
-<div class="col-md-4">
-<h1 class="counter" data-target="75">0</h1>
-<p>Happy Clients</p>
-</div>
+    <div class="row g-4">
 
-<div class="col-md-4">
-<h1 class="counter" data-target="10">0</h1>
-<p>Years Experience</p>
-</div>
+        <div class="col-lg-4 col-md-6 fade-in">
+            <div class="stat-card">
+                <h2>120+</h2>
+                <p>Projects Completed</p>
+            </div>
+        </div>
 
-</div>
-</div>
+        <div class="col-lg-4 col-md-6 fade-in">
+            <div class="stat-card">
+                <h2>75+</h2>
+                <p>Happy Clients</p>
+            </div>
+        </div>
 
-<!-- PROJECTS -->
-<section class="container mt-5">
+        <div class="col-lg-4 col-md-6 fade-in">
+            <div class="stat-card">
+                <h2>10+</h2>
+                <p>Years Experience</p>
+            </div>
+        </div>
 
-<h2 class="text-center fw-bold mb-5">Our Projects</h2>
+    </div>
 
-<!-- PROJECT 1 -->
-<div class="row align-items-center project-block fade-in">
-<div class="col-md-6">
-<img src="{{ url_for('static', filename='images/site1.jpeg') }}" class="project-img">
-</div>
-<div class="col-md-6">
-<h4 class="fw-bold">Residential Foundation</h4>
-<p>Engineer supervised excavation and reinforcement placement.</p>
-</div>
-</div>
+</section>
 
-<!-- PROJECT 2 -->
-<div class="row align-items-center project-block flex-md-row-reverse fade-in">
-<div class="col-md-6">
-<img src="{{ url_for('static', filename='images/site2.jpeg') }}" class="project-img">
-</div>
-<div class="col-md-6">
-<h4 class="fw-bold">Column Reinforcement</h4>
-<p>Inspection of steel alignment before RCC casting.</p>
-</div>
-</div>
 
-<!-- PROJECT 3 -->
-<div class="row align-items-center project-block fade-in">
-<div class="col-md-6">
-<img src="{{ url_for('static', filename='images/site3.jpeg') }}" class="project-img">
-</div>
-<div class="col-md-6">
-<h4 class="fw-bold">RCC Slab Casting</h4>
-<p>High-quality slab finishing inspection and supervision.</p>
-</div>
-</div>
+<!-- ================= PROJECTS ================= -->
+<section class="container section-space">
 
-<!-- PROJECT 4 -->
-<div class="row align-items-center project-block flex-md-row-reverse fade-in">
-<div class="col-md-6">
-<img src="{{ url_for('static', filename='images/site4.jpeg') }}" class="project-img">
-</div>
-<div class="col-md-6">
-<h4 class="fw-bold">Beam Work</h4>
-<p>Checked anchorage length and reinforcement detailing.</p>
-</div>
-</div>
+    <h2 class="text-center fw-bold mb-5">
+        Our Engineering Projects
+    </h2>
 
-<!-- PROJECT 5 -->
-<div class="row align-items-center project-block fade-in">
-<div class="col-md-6">
-<img src="{{ url_for('static', filename='images/site5.jpeg') }}" class="project-img">
-</div>
-<div class="col-md-6">
-<h4 class="fw-bold">Project Finishing</h4>
-<p>Final inspection and coordination for successful delivery.</p>
-</div>
-</div>
+    <div class="row g-4">
+
+        {% for p in projects %}
+        <div class="col-lg-4 col-md-6 fade-in">
+
+            <div class="project-card h-100">
+
+                <!-- ✅ IMAGE WRAPPER (REQUIRED FOR CROP) -->
+                <div class="project-img-wrapper">
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + p.image) }}"
+                        class="project-img"
+                        alt="{{ p.title }}">
+
+                </div>
+
+                <!-- TEXT -->
+                <div class="p-4">
+                    <h5 class="fw-bold">{{ p.title }}</h5>
+                    <p class="text-muted mb-0">{{ p.desc }}</p>
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
 
 </section>
 

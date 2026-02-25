@@ -1,30 +1,77 @@
-/* COUNTER ANIMATION */
-const counters=document.querySelectorAll('.counter');
+/* =====================================================
+   CIVILRAJ MODERN UI JS (2026 VERSION)
+===================================================== */
 
-counters.forEach(counter=>{
-const update=()=>{
-const target=+counter.getAttribute('data-target');
-const count=+counter.innerText;
-const inc=target/100;
 
-if(count<target){
-counter.innerText=Math.ceil(count+inc);
-setTimeout(update,20);
-}else{
-counter.innerText=target;
+/* ================= COUNTER ANIMATION ================= */
+
+const counters = document.querySelectorAll(".counter");
+
+if (counters.length > 0) {
+
+    counters.forEach(counter => {
+
+        const updateCounter = () => {
+
+            const target = +counter.getAttribute("data-target");
+            const count = +counter.innerText;
+
+            const increment = target / 120;
+
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.innerText = target;
+            }
+        };
+
+        updateCounter();
+    });
 }
-};
-update();
+
+
+/* ================= SCROLL REVEAL ================= */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+
+}, {
+    threshold: 0.15
 });
 
-/* SCROLL FADE */
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("show");
-}
-});
+document.querySelectorAll(".fade-in")
+    .forEach(el => observer.observe(el));
+
+
+/* ================= NAVBAR SCROLL EFFECT ================= */
+
+const navbar = document.querySelector(".navbar");
+
+window.addEventListener("scroll", () => {
+
+    if (!navbar) return;
+
+    if (window.scrollY > 40) {
+        navbar.classList.add("nav-scrolled");
+    } else {
+        navbar.classList.remove("nav-scrolled");
+    }
 });
 
-document.querySelectorAll('.fade-in')
-.forEach(el=>observer.observe(el));
+
+/* ================= HERO FADE LOAD ================= */
+
+window.addEventListener("load", () => {
+
+    const heroText = document.querySelector(".hero-text");
+
+    if (heroText) {
+        heroText.classList.add("hero-visible");
+    }
+});

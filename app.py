@@ -25,7 +25,7 @@ app = Flask(__name__)
 # =========================
 # BASIC CONFIG
 # =========================
-app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev-secret")
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev-secret-key")
 
 # =========================
 # DATABASE CONFIG
@@ -36,9 +36,9 @@ DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = os.getenv("DB_PORT", "3306")
 DB_NAME = os.getenv("DB_NAME", "login_db")
 
-app.config[
-    "SQLALCHEMY_DATABASE_URI"
-] = f"mysql+pymysql://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+app.config["SQLALCHEMY_DATABASE_URI"] = (
+    f"mysql+pymysql://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+)
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
@@ -50,6 +50,7 @@ db = SQLAlchemy(app)
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
+login_manager.login_message_category = "warning"
 
 
 # =========================
@@ -63,12 +64,12 @@ class User(UserMixin, db.Model):
     address = db.Column(db.String(200))
     phone = db.Column(db.String(20))
     email = db.Column(db.String(120), unique=True, nullable=False)
-    password = db.Column(db.String(200), nullable=False)
+    password = db.Column(db.String(255), nullable=False)
 
 
 @login_manager.user_loader
 def load_user(user_id):
-    return User.query.get(int(user_id))
+    return db.session.get(User, int(user_id))
 
 
 # =========================
@@ -92,7 +93,7 @@ def home():
         {
             "image": "site2.jpeg",
             "title": "Column & Beam Work",
-            "desc": "Alignment inspection and reinforcement verification before concreting.",
+            "desc": "Alignment inspection and reinforcement verification.",
         },
         {
             "image": "site3.jpeg",
@@ -111,7 +112,23 @@ def home():
         },
     ]
 
-    return render_template("index.html", stats=stats, projects=projects)
+    return render_template("home.html", stats=stats, projects=projects)
+
+
+# =========================
+# ABOUT PAGE
+# =========================
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+# =========================
+# CONTACT PAGE
+# =========================
+@app.route("/contact")
+def contact():
+    return render_template("contact.html")
 
 
 # =========================
@@ -128,6 +145,7 @@ def register():
         email = request.form.get("email")
         password = request.form.get("password")
 
+        # validation
         if not name or not email or not password:
             flash("Please fill required fields", "danger")
             return redirect(url_for("register"))
@@ -188,14 +206,7 @@ def login():
 def dashboard():
     return render_template("dashboard.html", user=current_user)
 
-@app.route("/about")
-def about():
-    return render_template("about.html")
 
-
-@app.route("/contact")
-def contact():
-    return render_template("contact.html")
 # =========================
 # LOGOUT
 # =========================
@@ -208,14 +219,14 @@ def logout():
 
 
 # =========================
-# CREATE TABLE
+# CREATE TABLES
 # =========================
 with app.app_context():
     db.create_all()
 
 
 # =========================
-# RUN
+# RUN APP
 # =========================
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
